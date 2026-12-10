@@ -26,11 +26,11 @@ This server indexes documentation from two upstream repositories:
 
 ### Using the Container Image (Recommended)
 
-The `martoc/mcp-prometheus-documentation` container image is published to Docker Hub with the documentation index pre-built. Available for `linux/amd64` and `linux/arm64`.
+The `ghcr.io/martoc/mcp-prometheus-documentation` container image is published to the GitHub Container Registry with the documentation index pre-built. Available for `linux/amd64` and `linux/arm64`.
 
 ```bash
 # Pull and run the server
-docker run -i --rm martoc/mcp-prometheus-documentation:latest
+docker run -i --rm ghcr.io/martoc/mcp-prometheus-documentation:latest
 ```
 
 ### Building Locally with Docker
@@ -58,22 +58,22 @@ make run
 
 ## Container Image
 
-The `martoc/mcp-prometheus-documentation` container image is published to [Docker Hub](https://hub.docker.com/r/martoc/mcp-prometheus-documentation). It includes the pre-built documentation index so the server is ready to use immediately.
+The `ghcr.io/martoc/mcp-prometheus-documentation` container image is published to the [GitHub Container Registry](https://github.com/martoc/mcp-prometheus-documentation/pkgs/container/mcp-prometheus-documentation). It includes the pre-built documentation index so the server is ready to use immediately.
 
 | Property | Value |
 |----------|-------|
-| Registry | Docker Hub |
-| Image | `martoc/mcp-prometheus-documentation` |
+| Registry | GitHub Container Registry |
+| Image | `ghcr.io/martoc/mcp-prometheus-documentation` |
 | Platforms | `linux/amd64`, `linux/arm64` |
 | Base image | `python:3.12-slim` |
 | Index | Pre-built at image build time from the `main` branch of each upstream repository |
 
 ```bash
 # Pull the latest image
-docker pull martoc/mcp-prometheus-documentation:latest
+docker pull ghcr.io/martoc/mcp-prometheus-documentation:latest
 
 # Run the MCP server
-docker run -i --rm martoc/mcp-prometheus-documentation:latest
+docker run -i --rm ghcr.io/martoc/mcp-prometheus-documentation:latest
 ```
 
 ## Configuration
@@ -87,7 +87,7 @@ Add to your `.mcp.json` or global settings to use the published container image:
   "mcpServers": {
     "prometheus-documentation": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "martoc/mcp-prometheus-documentation:latest"]
+      "args": ["run", "-i", "--rm", "ghcr.io/martoc/mcp-prometheus-documentation:latest"]
     }
   }
 }
@@ -100,7 +100,7 @@ For a locally built Docker image:
   "mcpServers": {
     "prometheus-documentation": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "martoc/mcp-prometheus-documentation:latest"]
+      "args": ["run", "-i", "--rm", "ghcr.io/martoc/mcp-prometheus-documentation:latest"]
     }
   }
 }
